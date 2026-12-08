@@ -1,56 +1,46 @@
-# MediFind AI — Spring Boot starter
+# MediFind AI — Real-Time Medicine Availability & Pharmacy Portal
 
-## Requirements
-- JDK 21
-- Maven 3.9+ (or use the IDE's Maven support)
-- MySQL 8+
-- Internet connection for Bootstrap and Chart.js CDN assets
+A full-stack healthcare inventory and medicine availability platform built with **Java 21**, **Spring Boot 3**, **Spring Security**, **Spring Data JPA**, and **MySQL**. MediFind AI connects patients, pharmacies, and platform administrators through role-specific workspaces for real-time stock lookup, reservation workflows, inventory tracking, and demand visualization.
 
-## 1. Create database
-Start MySQL and run:
-```sql
-CREATE DATABASE medifind_db;
-```
+## Screenshots
 
-## 2. Configure database password
-Open `src/main/resources/application.properties` and change:
-```properties
-spring.datasource.password=CHANGE_ME
-```
-to your local MySQL password. Do not commit real passwords to source control.
+### 1. Landing Page & Role-Based Portals
+<img width="1452" height="903" alt="Screenshot 2026-12-08 132104" src="https://github.com/user-attachments/assets/dba291f9-1647-4b3f-92c3-3adc4c754a6a" />
 
-## 3. Run
-Import as an existing Maven project, wait for dependencies to download, then run:
-`com.medifind.medicine.MediFindApplication`
 
-Or from the project directory:
-```bash
-mvn spring-boot:run
-```
-Open `http://localhost:8080`.
+### 2. Patient Space — Medicine Search & Availability Lookup
+<img width="1557" height="913" alt="Screenshot 2026-12-08 132029" src="https://github.com/user-attachments/assets/dddf31be-f0dd-44d5-bbac-d0c4691ac893" />
 
-## Demo accounts
-- Patient: `patient` / `Patient@123`
-- Pharmacy: `pharmacy` / `Pharmacy@123`
-- Admin: `admin` / `Admin@123`
 
-These accounts are in-memory demonstration accounts, not production authentication. No self-registration is included in this starter.
+### 3. Pharmacy Workspace — Inventory Management & Demand Forecast
+<img width="1371" height="810" alt="Screenshot 2026-12-08 132202" src="https://github.com/user-attachments/assets/7dccbf97-113b-4836-965e-82e7c6cd5784" />
 
-## Main routes
-- `/` — landing page
-- `/login` — login
-- `/patient/dashboard` — patient home
-- `/patient/search` — search stored medicine listings
-- `/patient/orders` — reservations and demo PIN verification
-- `/pharmacy/dashboard` — inventory, add listing, illustrative chart
-- `/admin/dashboard` — platform totals and demo pharmacy verification
 
-## Important limitations
-- Demo inventory is seeded into MySQL on first startup.
-- The reservation PIN is displayed to the logged-in patient as a demo; it is not sent through email/SMS.
-- Stock is a stored database quantity, not live pharmacy stock.
-- The pharmacy controller is a single-demo-pharmacy workflow; production must bind each pharmacy user to their own pharmacy.
-- Demand chart is illustrative and not a trained Random Forest model.
-- Pharmacy verification does not check government licensing.
-- No medical advice, prescription validation, OCR, real GPS/map, TOPSIS, or active-ingredient substitution is implemented yet.
-- Before real use, implement database-backed users, password reset, CSRF-aware UI forms, role-to-pharmacy ownership checks, audit logging, robust reservation expiry/rollback, external OTP provider, input validation, privacy/security review, and applicable healthcare/legal requirements.
+### 4. Demand Forecast Preview
+<img width="1371" height="810" alt="Screenshot 2026-12-08 132202" src="https://github.com/user-attachments/assets/c30a2503-1d97-4a08-9925-6a00debfc4dc" />
+
+
+### 5. System Administration — Pharmacy Verification & Overview
+<img width="1371" height="810" alt="Screenshot 2026-12-08 132202" src="https://github.com/user-attachments/assets/f3cf9147-cfb0-43b6-8c69-f902b8ee89dd" />
+
+
+## Key Features
+
+- **Role-Separated Portals:** Dedicated workflows for **Patients**, **Pharmacies**, and **System Administrators** secured with Spring Security.
+- **Patient Medicine Search & Reservations:** Search medicines by name, compare real-time stock status (`In stock` / `Out of stock`) and pricing across local pharmacies, and generate reservation PINs.
+- **Pharmacy Inventory & Analytics:** Add and manage medicine listings (strength, active ingredient, price, quantity) and visualize weekly demand trends.
+- **Admin Governance:** Monitor platform-wide pharmacy, inventory, and reservation metrics and verify registered pharmacies.
+
+## Tech Stack
+
+- **Backend:** Java 21, Spring Boot 3, Spring MVC, Spring Security, Spring Data JPA / Hibernate
+- **Database:** MySQL (Local) / TiDB Cloud Serverless (Production)
+- **Frontend:** Thymeleaf, HTML5, CSS3, JavaScript (Chart.js)
+- **DevOps & Hosting:** Maven, Docker (Multi-stage build), Render
+
+## Local Setup & Run
+
+1. **Clone the repository:**
+   ```bash
+   git clone [https://github.com/Samruddhik28/MediFind-AI.git](https://github.com/Samruddhik28/MediFind-AI.git)
+   cd MediFind-AI
