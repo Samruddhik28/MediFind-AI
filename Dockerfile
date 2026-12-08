@@ -1,8 +1,9 @@
-# Stage 1: Build the JAR
-FROM eclipse-temurin:21-jdk-alpine AS build
+# Stage 1: Build the JAR using Maven + Java 21
+FROM maven:3.9.9-eclipse-temurin-21 AS build
 WORKDIR /app
-COPY . .
-RUN chmod +x mvnw && ./mvnw clean package -DskipTests
+COPY pom.xml .
+COPY src ./src
+RUN mvn clean package -DskipTests
 
 # Stage 2: Run the JAR
 FROM eclipse-temurin:21-jre-alpine
